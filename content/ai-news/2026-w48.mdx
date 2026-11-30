@@ -1,0 +1,90 @@
+---
+title: "医疗 AI 周报 2026 W48：从临床大模型安全评测到影像工作流"
+description: "2026年11月24日—30日：8条一手来源动态，覆盖临床大模型评测、医生如何使用 AI 建议、FDA 许可公告、影像产品与投融资。"
+date: "2026-11-30"
+category: "医疗 AI 每周动态"
+order: 2
+tags: ["医疗AI", "周报", "医疗大模型", "医学影像", "FDA", "融资"]
+---
+
+> **本期范围**：2026年11月24日—30日（W48 周报）。以下日期均为来源页面的发表或公告日期，不将公告日推定为监管决定日。共收录8条已核对的一手来源。[返回周报归档](/research/ai-news/index)。
+
+<Callout type="info">
+  本期区分期刊研究、未经同行评审的预印本和企业公告。FDA 消息依据厂商原始公告，未独立核验 FDA 数据库中的决定日期；未列入缺少本窗口内可核实一手来源的 NMPA 获批动态。
+</Callout>
+
+## 一、论文与评测：正确率之外，还要看什么？
+
+### 1. RadSaFE-200：答对更多，不等于高风险错误更少
+
+**日期：2026-11-27｜类型：期刊研究，npj Digital Medicine**
+
+[论文原文：Safety and accuracy diverge across deployment conditions in clinical large language models](https://www.nature.com/articles/s41746-026-03455-y) 用 **200 道放射学文字选择题**，比较 **34 个可本地运行的大模型**在闭卷、给定证据和检索增强等六种设置下的表现。提供临床专家编写且无冲突的证据时，平均正确率由 **73.5% 升至 94.1%**，高风险错误率由 **12.0% 降至 2.6%**。常规及智能体式检索增强虽改善部分指标，但没有达到相同的安全表现。
+
+**证据边界**：专家提供无冲突证据是研究用来估计表现上限的设置；文字选择题上的高风险错误率不等同于临床部署中的患者风险。
+
+### 2. 给医生展示 AI 的不确定性，能帮助他们识别错误建议吗？
+
+**日期：2026-11-25｜类型：期刊研究，Communications Medicine**
+
+[论文原文：Predictive uncertainty representations in clinical AI shape physicians’ advice uptake, accuracy, and trust](https://www.nature.com/articles/s43856-026-02008-4) 在预注册随机病例实验中，分析了 **227 名医生**作出的 **1,802 次败血症风险评估**。相较仅展示模型评分，同时展示预测不确定性的两种图形都提高了医生修正后风险估计的准确性，但只有图标阵列提高了信任度。
+
+**结果与限制**：两种图形都未能可靠地降低医生采纳错误建议的程度。病例实验衡量的是医生如何调整风险判断，不是实际诊疗或患者结局。
+
+### 3. JHealthBench-L：医疗问答评测不能只做翻译
+
+**日期：2026-11-25｜类型：arXiv 评测预印本，未经同行评审**
+
+[预印本原文：JHealthBench-L: Clinician-Reviewed Localization of HealthBench for Rubric-Based Medical LLM Evaluation in Japan](https://arxiv.org/abs/2611.34024) 将 **79 个面向患者的咨询案例、1,022 条评分标准**按日本的用药与就医环境调整，并由医生审阅。对 **18 个模型**的比较显示，单纯机器翻译与本地化评测得出的总体排名相近，但在经过调整的评分标准上，**17.7% 的判定发生翻转**。
+
+**证据边界**：模型排名接近，不代表两套标准对具体回答的判断一致。研究衡量的是特定咨询案例下的评测差异，不是日本临床部署的有效性。
+
+## 二、监管动态：厂商披露的 FDA 许可
+
+### 4. DeepHealth：Mammo Risk 用三维乳腺影像估计未来患癌风险
+
+**公告日期：2026-11-24｜类型：企业原始公告，FDA 510(k) clearance**
+
+[DeepHealth 官方公告](https://deephealth.com/press-releases/deephealth-receives-fda-clearance-for-first-ai-to-predict-five-year-breast-cancer-risk-from-3d-mammograms/) 称 **Mammo Risk** 获得 FDA 510(k) 许可，可利用已有的三维乳腺 X 线筛查影像，估计未来 **3 年、4 年和 5 年**的乳腺癌风险。公告将其定位为个体化筛查的辅助信息，包括帮助判断是否考虑补充影像检查。
+
+**阅读重点**：预测未来风险不等于诊断当前乳腺癌。这里记录的是厂商披露的许可及用途，不据此推断改变筛查策略能改善患者结局。
+
+## 三、产品动态：从胸片报告草稿到扫描流程自动化
+
+### 5. Qure.ai 发布新版 qTrack，并展示胸片报告草拟功能
+
+**日期：2026-11-29｜类型：企业通过 PR Newswire 发布的新闻稿**
+
+[Qure.ai 原始新闻稿](https://www.prnewswire.com/news-releases/qureai-unveils-next-generation-care-coordination-platform-and-new-ai-reporting-capability-at-rsna-2026-302952143.html) 宣布在 RSNA 2026 发布新版 **qTrack**。平台让医院按本地规范构建、测试和运行照护流程，例如在报告签发或患者错过预约后，将待办分派给相应人员。公司还展示了从**胸部 X 光**工作流起步的报告草拟功能，生成的全文草稿由医生复核、编辑和签署。
+
+**证据边界**：任务分派与报告草拟不等于自主作出诊疗决定；新闻稿也未证明新版产品能改善患者结局。
+
+### 6. Siemens Healthineers 展示 Synion 1 影像自动化方案
+
+**日期：2026-11-29｜类型：企业原始公告，会议展示**
+
+[Siemens Healthineers 官方公告](https://www.siemens-healthineers.com/press/releases/synion) 在 RSNA 2026 介绍 **Synion 1**，计划把 CT 和 MRI 的患者定位、流程引导、重建和后处理等环节的 AI 与自动化功能整合起来。公告以肺栓塞检查为例，展示其计划如何将扫描引导与拟开发的检测提示衔接。
+
+**阅读重点**：公告区分既有技术与计划中的能力；会议展示不表示整套方案已经上市，也不表示示例中的检测功能已经获得监管许可。
+
+## 四、融资与产业：处方决策支持与术中切缘评估
+
+### 7. EQUASENS 就收购 Synapse Medicine 多数股权展开独家谈判
+
+**日期：2026-11-25｜类型：企业原始公告**
+
+[EQUASENS 官方公告（PDF）](https://equasens.com/wp-content/uploads/2026/11/CP_EQUASENS_Acquisition_EN.pdf) 称已就收购 **Synapse Medicine** 多数股权展开独家谈判。目标公司提供处方及调剂决策支持工具，也开发了可接入电子病历、供医疗专业人员查询的生成式 AI 助手 **MedGPT**。
+
+**证据边界**：进入独家谈判**不等于交易完成**。公告描述的产品能力也不是药物相关安全事件减少的临床证据。
+
+### 8. SPCTR 获 280 万欧元融资，拟推进术中切缘评估研究
+
+**日期：2026-11-26｜类型：企业原始公告**
+
+[SPCTR 官方公告](https://www.spctr.tech/press-release-seed-round.html) 宣布获得 **280 万欧元融资**，用于准备多院后续研究、制造首批设备并推进 CE 标志相关工作。其 **SPCTRone** 结合光学成像与 AI，先聚焦乳腺癌手术中切缘是否存在肿瘤细胞的判断。
+
+**证据边界**：后续研究仍需伦理审查委员会与参与医院批准。融资和推进 CE 标志相关工作不等于已经取得 CE 标志，也不能据此认定设备能减少二次手术。
+
+## 本期小结：分别看模型表现、人工判断和落地阶段
+
+以上8条提示三个值得继续追踪的问题：模型答得更准时，高风险错误是否也减少；界面展示更多信息时，医生能否更好地识别错误建议；影像工具从会议展示或厂商披露走向临床使用时，有哪些适用范围和验证结果。融资与收购谈判说明产业动向，不替代这些证据。
