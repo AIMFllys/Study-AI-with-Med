@@ -1,0 +1,98 @@
+---
+title: "医疗 AI 周报 2026 W50：从人机共读到医疗 AI 运行日志"
+description: "2026年12月8日—14日：9条一手来源动态，覆盖脑肿瘤人机协作、医疗 AI 运行日志、心理健康评估、FDA 许可公告、影像随访产品与投融资。"
+date: "2026-12-14"
+category: "医疗 AI 每周动态"
+order: 4
+tags: ["医疗AI", "周报", "医疗大模型", "医学影像", "FDA", "AI药物研发", "融资"]
+---
+
+> **本期范围**：2026年12月8日—14日（W50 周报，含14日整理截止日）。以下日期均为来源页面的发表或公告日期，不将公告日推定为监管决定日。共收录9条已核对的一手来源。[返回周报归档](/research/ai-news/index)。
+
+<Callout type="info">
+  本期区分期刊研究、企业产品公告和融资合作消息。FDA 消息依据厂商原始公告，未据此声称已独立核验 FDA 数据库中的决定日期；未列入缺少本窗口内可核实一手来源的 NMPA 获批动态。12月9日发表的罕见病模型 RaDaR 已在站内月度进展报告中覆盖，本期不再重复收录。
+</Callout>
+
+## 一、论文与评测：从人机协作到运行记录
+
+### 1. 脑肿瘤评估中，人和 AI 可以互相提升
+
+**日期：2026-12-10｜类型：期刊研究，Nature Communications**
+
+[论文原文：Bidirectional human-AI collaboration in brain tumour assessment improves both expert human and AI agent performance](https://www.nature.com/articles/s41467-026-79653-9) 研究脑肿瘤影像中双向人机协作：**11 名获得专科认证的放射科医生**在十个数据集、四个国家的 **564 个病例**中进行多读者随机交叉评估，仅依据增强前 MRI 预测肿瘤是否强化，并在有无 AI 分割支持的条件下比较表现。
+
+**结果与限制**：AI 支持使放射科医生平衡准确率从 **0.698 提高到 0.743**，每例报告时间从 **45.6 秒降至 30.6 秒**；反过来，医生输入也使 AI 的平衡准确率从 **0.824 提高到 0.842**，并改善置信度与正确性的对齐。这是前瞻性读者研究中的影像判断任务，不等同于完整临床诊断流程或患者结局改善。
+
+### 2. MEDLOG：为每一次医疗 AI 调用留下事件级记录
+
+**日期：2026-12-08｜类型：期刊研究，Nature**
+
+[论文原文：A universal log for medical AI](https://www.nature.com/articles/s41586-026-11510-7) 提出 **MEDLOG**，借鉴计算机系统 syslog 的思路，为医疗 AI 建立事件级日志协议。每当模型与人、另一个算法或自动化工作流交互，系统都会生成包含九类核心字段的记录，涵盖模型、调用者、对象、输入、产物、输出、结局与反馈。
+
+**证据边界**：作者在美国、瑞士和越南的四个部署场景中应用该协议，包括 ICU 恶化预测、破伤风进展监测、脓毒症质量报告和患者到诊预测。日志能揭示模型表现退化、工作流互动和下游行为变化，但它本身是监测与审计基础设施，不直接证明被记录的 AI 工具具有临床获益。
+
+### 3. PTSD 严重度估计：上下文和建模策略显著影响 LLM 表现
+
+**日期：2026-12-08｜类型：期刊研究，npj Digital Medicine**
+
+[论文原文：A systematic evaluation of large language models for PTSD severity estimation](https://www.nature.com/articles/s41746-026-03395-7) 使用 **1,437 名个体**的自然语言叙述和自报 PTSD 严重度分数，系统比较 **11 个大模型**。作者分别改变提示中的上下文知识与建模策略，包括零样本或少样本、推理强度、模型规模、结构化分量表、输出重标定和九种集成方法。
+
+**结果与限制**：在提供详细构念定义和叙述上下文时，模型与自报 PCL 分数的一致性高于受训人工评分者；最佳结果来自监督模型与零样本 LLM 的集成。这里的参照标准仍是自报量表而非临床诊断，预测未来心理健康支出也不等于证明可安全用于分诊或治疗决策。
+
+### 4. RepurposeAgent：知识图谱与大模型共同排序药物再利用候选
+
+**日期：2026-12-09｜类型：期刊研究，npj Digital Medicine**
+
+[论文原文：Large language models meet biomedical knowledge graphs for therapeutic prioritization](https://www.nature.com/articles/s41746-026-03478-5) 提出 **RepurposeAgent**，把生物医学知识图谱结构与大模型的机制推理结合，用于区分“生物学上合理”的候选药物与仅因历史研究较多而连接密集的药物。在基准数据集上，它优于仅知识图谱或仅语言模型的基线，包括 TxGNN。
+
+**证据边界**：作者报告其置信分数与分子表型存在一定统计相关性，并在五个癌种的专家整理中呈现更符合机制和临床语境的排序。该结果产生的是可检验的治疗假设，不是候选药物有效性或临床获益的证据。
+
+## 二、监管动态：厂商披露的 FDA 许可
+
+### 5. Riverain：ClearRead CT Aorta 自动测量常规 CT 中的主动脉直径
+
+**公告日期：2026-12-10｜类型：企业原始公告，FDA clearance**
+
+[Riverain Technologies 官方公告](https://www.riveraintech.com/riverain-technologies-receives-fda-clearance-for-clearread-ct-aorta-expanding-ai-powered-cardiac-health-tools-in-its-cardiothoracic-suite/) 称 **ClearRead CT Aorta** 已获 FDA 许可。软件在已因其他原因完成的 CT 扫描中自动创建主动脉曲面重建视图，并测量升主动脉、降主动脉和腹主动脉最大直径，帮助提示可能被忽略的主动脉扩张；支持增强与非增强方案。
+
+**阅读重点**：该工具是 ClearRead CT 心胸 AI 套件的一部分，与肺结节检测和冠状动脉钙化评分并列。公告描述的是影像测量与提示功能，不等于软件可以独立判断夹层、破裂风险或治疗时机。
+
+## 三、产品动态：从病理切片决策支持到偶发发现随访
+
+### 6. Caris 扩展 MI Clarity，用常规病理切片辅助乳腺癌治疗决策
+
+**日期：2026-12-11｜类型：企业产品发布公告**
+
+[Caris Life Sciences 官方公告](https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-expands-mi-clarity-to-guide-breast-cancer-treatment-decisions-at-diagnosis-and-years-later/) 宣布扩展 **MI Clarity**，面向 HR 阳性、HER2 阴性早期乳腺癌患者。该 AI 测试分析常规护理中已制备的组织切片数字图像，并结合常规临床信息，不需要额外组织或基因组测序；新版适用范围覆盖绝经前后患者，以及有无淋巴结受累的患者。
+
+**证据边界**：公告称该工具可分别支持诊断时是否需要化疗、约五年后是否继续内分泌治疗的判断，并引用 SABCS 2026 上基于 TAILORx 独立患者组的数据。这里记录的是企业发布的检测产品与会议数据，不能替代对临床效用、报销和监管状态的独立评估。
+
+### 7. Primordial 发布 Follow Up Manager 8.0，用 LLM 筛选放射偶发发现随访提醒
+
+**日期：2026-12-10｜类型：企业新闻稿**
+
+[Primordial 原始新闻稿](https://www.einpresswire.com/article/961663787/primordial-releases-follow-up-manager-8-0-bringing-its-ai-llm-based-platform-to-incidental-findings-follow-up) 宣布 **Follow Up Manager 8.0** 正式发布，新版本与 Brim Analytics 合作，用基于 LLM 的工作流平台逐步替代原先基于规则的自然语言处理，以识别放射报告中需要随访的偶发发现。
+
+**结果与限制**：在 Midstate Radiology Associates 覆盖 **991 份记录**的回顾性客户验证中，LLM 提醒的可行动比例为 **61%**，此前 NLP 为 **27%**；新平台仍标记了导航员实际追踪发现中的 **95.5%**。这是单一客户环境中的回顾性运营验证，不表示患者随访完成率或健康结局已经改善。
+
+## 四、融资与产业：医院运营执行与 AI 药物设计
+
+### 8. Opmed 获 3,000 万美元 B 轮融资，扩展医院运营智能体平台
+
+**日期：2026-12-08｜类型：企业原始公告**
+
+[Opmed 官方公告](https://www.opmed.ai/resources/opmed-secures-30m-to-bring-ai-powered-execution-to-healthcare-operations) 宣布完成 **3,000 万美元 B 轮融资**，由 Viola Growth 领投，Grove Ventures、NFX、UnBox Ventures 等参与；公司累计融资达到 **4,500 万美元**。平台最初聚焦手术室排程，现已扩展到需求预测、人员与资源分配，以及康复、心内科和医学影像等场景的容量优化。
+
+**证据边界**：公告称系统可把运营建议转化为可由医院人员审核、调整并执行的计划。融资与产品定位可以核对，但“提高接诊能力”和“改善财务表现”仍属于企业预期或自述，不是独立运营效果评估。
+
+### 9. Chai Discovery 与 Gilead 合作，把 AI 分子设计用于早期研发项目
+
+**日期：2026-12-08｜类型：企业通过 Business Wire 发布的新闻稿**
+
+[Chai Discovery 原始新闻稿](https://www.businesswire.com/news/home/20261208666659/en/Chai-Discovery-Announces-Partnership-with-Gilead-to-Bring-AI-Enabled-Drug-Design-Across-its-Research-Portfolio) 宣布与 **Gilead Sciences** 建立合作。此前 Gilead 在湿实验评估中测试了 Chai 平台，新闻稿称其模型在多组靶点上产生高亲和力结合物，其中部分达到皮摩尔级，并能针对 Gilead 指定的表位保持特异性；Gilead 将把这些能力用于早期研发项目。
+
+**证据边界**：湿实验评估结果由合作双方在新闻稿中披露，未给出完整实验数据或财务条款；高亲和力结合物也不等于候选药物已进入临床或具有治疗获益。
+
+## 本期小结：临床 AI 需要被观察，也需要与人共同工作
+
+以上9条显示，医疗 AI 的评价正在从单次准确率扩展到更细的落地问题：医生和模型如何互相校正，系统是否留下可审计的运行记录，工作流提醒是否减少无效负担，以及药物设计平台的湿实验信号能否转化为真实研发进展。后续可追踪这些研究的外部复现、产品的前瞻性验证，以及监管与报销路径如何影响实际使用。
